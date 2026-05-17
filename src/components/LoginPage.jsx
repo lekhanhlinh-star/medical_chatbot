@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity } from 'lucide-react'
+import { HeartPulse, Lock, User } from 'lucide-react'
 import './LoginPage.css'
 
 function LoginPage({ onLoginSuccess }) {
@@ -13,82 +13,76 @@ function LoginPage({ onLoginSuccess }) {
     setError('')
     setIsLoading(true)
 
-    // Simple credential check (default: KMUCHMH / 12345678)
     if (username === 'KMUCHMH' && password === '12345678') {
-      // Store login state
       localStorage.setItem('isLoggedIn', 'true')
       localStorage.setItem('username', username)
       setIsLoading(false)
       onLoginSuccess()
     } else {
-      setError('帳號或密碼錯誤')
+      setError('帳號或密碼錯誤，請重新輸入')
       setIsLoading(false)
     }
   }
 
   return (
-    <div className="login-container">
-      <div className="login-brand">
-        <div className="login-brand-icon">
-          <Activity size={52} strokeWidth={2} color="#ffffff" />
-        </div>
-        <h1>醫療保健聊天系統</h1>
-        <p>AI 醫療教育平台，透過情境模擬學習強化臨床技能</p>
-        <div className="brand-tags">
-          <span className="brand-tag">GDM</span>
-          <span className="brand-tag">PPD</span>
-          <span className="brand-tag">CKD</span>
-        </div>
-      </div>
-
-      <div className="login-form-panel">
-        <div className="login-box">
-          <div className="login-header">
-            <h2>歡迎登入</h2>
-            <p>Healthcare Chatbot System</p>
+    <div className="login-page">
+      <div className="login-card">
+        <div className="login-card-header">
+          <div className="login-logo">
+            <HeartPulse size={34} strokeWidth={2} color="#ffffff" />
           </div>
+          <h1>醫療保健聊天系統</h1>
+          <p>跨領域照護 AI 教學平台</p>
+        </div>
 
-          <form onSubmit={handleSubmit} className="login-form">
-            <div className="form-group">
+        <div className="login-card-body">
+          <h2>系統登入</h2>
+          <form onSubmit={handleSubmit} autoComplete="off">
+            <div className="login-field">
               <label htmlFor="username">帳號</label>
-              <input
-                type="text"
-                id="username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="請輸入帳號"
-                required
-                autoComplete="username"
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="password">密碼</label>
-              <input
-                type="password"
-                id="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="請輸入密碼"
-                required
-                autoComplete="current-password"
-              />
-            </div>
-
-            {error && (
-              <div className="error-message">
-                {error}
+              <div className="login-input-wrap">
+                <User size={15} className="field-icon" />
+                <input
+                  type="text"
+                  id="username"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="請輸入帳號"
+                  required
+                  autoFocus
+                  autoComplete="username"
+                />
               </div>
-            )}
+            </div>
 
-            <button
-              type="submit"
-              className="login-button"
-              disabled={isLoading}
-            >
-              {isLoading ? '登入中...' : '登入'}
+            <div className="login-field">
+              <label htmlFor="password">密碼</label>
+              <div className="login-input-wrap">
+                <Lock size={15} className="field-icon" />
+                <input
+                  type="password"
+                  id="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="請輸入密碼"
+                  required
+                  autoComplete="current-password"
+                />
+              </div>
+            </div>
+
+            {error && <p className="login-error">{error}</p>}
+
+            <button type="submit" className="login-submit" disabled={isLoading}>
+              {isLoading ? '登入中...' : '登入系統'}
             </button>
           </form>
+        </div>
+
+        <div className="login-card-footer">
+          <span className="login-tag">GDM 妊娠糖尿病</span>
+          <span className="login-tag">PPD 產後憂鬱</span>
+          <span className="login-tag">CKD 慢性腎病</span>
         </div>
       </div>
     </div>

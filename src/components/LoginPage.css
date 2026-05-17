@@ -1,5 +1,218 @@
-/* ── Login Layout: Split Panels ─────────────────────────── */
-.login-container {
+/* ── Login Page: Centered Card Design ───────────────────── */
+.login-page {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #EFF6FF 0%, #DBEAFE 50%, #E0F2FE 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: inherit;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.login-card {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(37, 99, 235, 0.14), 0 4px 20px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  max-width: 430px;
+  overflow: hidden;
+}
+
+/* ── Card Header (blue gradient) ─────────────────────────── */
+.login-card-header {
+  background: linear-gradient(145deg, #1D4ED8 0%, #0891B2 100%);
+  padding: 40px 36px 34px;
+  text-align: center;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card-header::before {
+  content: '';
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  top: -100px;
+  right: -60px;
+  pointer-events: none;
+}
+
+.login-logo {
+  width: 68px;
+  height: 68px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  position: relative;
+  z-index: 1;
+}
+
+.login-card-header h1 {
+  font-size: 1.32rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 1;
+}
+
+.login-card-header p {
+  font-size: 0.88rem;
+  opacity: 0.80;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Card Body (form) ────────────────────────────────────── */
+.login-card-body {
+  padding: 32px 36px 24px;
+}
+
+.login-card-body h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0C1A3D;
+  margin-bottom: 24px;
+  letter-spacing: 0.01em;
+}
+
+.login-field {
+  margin-bottom: 18px;
+}
+
+.login-field label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 7px;
+}
+
+.login-input-wrap {
+  position: relative;
+}
+
+.login-input-wrap .field-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #93C5FD;
+  pointer-events: none;
+}
+
+.login-input-wrap input {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border: 1.5px solid #BFDBFE;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  color: #0C1A3D;
+  background: #F8FBFF;
+  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.login-input-wrap input::placeholder {
+  color: #9CA3AF;
+}
+
+.login-input-wrap input:focus {
+  outline: none;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background: #ffffff;
+}
+
+.login-error {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  color: #B91C1C;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.login-submit {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #2563EB 0%, #0891B2 100%);
+  color: #ffffff;
+  border: 0;
+  border-radius: 12px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: opacity 180ms ease, transform 160ms ease, box-shadow 180ms ease;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+  margin-top: 4px;
+  min-height: 48px;
+}
+
+.login-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.36);
+}
+
+.login-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.login-submit:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+
+/* ── Card Footer (tags) ──────────────────────────────────── */
+.login-card-footer {
+  padding: 16px 36px 24px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-top: 1px solid #EFF6FF;
+}
+
+.login-tag {
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: #1D4ED8;
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .login-card {
+    border-radius: 16px;
+  }
+
+  .login-card-header {
+    padding: 32px 24px 28px;
+  }
+
+  .login-card-body {
+    padding: 24px 24px 20px;
+  }
+
+  .login-card-footer {
+    padding: 14px 24px 20px;
+  }
+}
   display: flex;
   min-height: 100vh;
   width: 100%;

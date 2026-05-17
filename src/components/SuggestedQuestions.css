@@ -19,8 +19,8 @@
 }
 
 .suggest-btn {
-  background: rgba(124, 58, 237, 0.07);
-  border: 1px solid rgba(124, 58, 237, 0.18);
+  background: rgba(37, 99, 235, 0.07);
+  border: 1px solid rgba(37, 99, 235, 0.18);
   border-radius: 100px;
   padding: 7px 14px;
   cursor: pointer;
@@ -33,6 +33,6 @@
 
 .suggest-btn:hover {
   transform: translateY(-1px);
-  background: rgba(124, 58, 237, 0.13);
-  box-shadow: 0 4px 10px rgba(124, 58, 237, 0.15);
+  background: rgba(37, 99, 235, 0.13);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
 }

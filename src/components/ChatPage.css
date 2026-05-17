@@ -19,8 +19,8 @@
   align-items: center;
   gap: 8px;
   padding-bottom: 12px;
-  border-bottom: 2px solid rgba(124, 58, 237, 0.12);
-  background: linear-gradient(90deg, rgba(124,58,237,0.06) 0%, transparent 70%);
+  border-bottom: 2px solid rgba(37, 99, 235, 0.12);
+  background: linear-gradient(90deg, rgba(37,99,235,0.06) 0%, transparent 70%);
   margin: -20px -20px 14px;
   padding: 14px 20px 12px;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -53,7 +53,7 @@
 .chat-panel > .controls {
   margin-top: 16px;
   padding-top: 14px;
-  border-top: 2px solid rgba(124, 58, 237, 0.08);
+  border-top: 2px solid rgba(37, 99, 235, 0.08);
 }
 
 .unmute-overlay {
@@ -63,7 +63,7 @@
   transform: translate(-50%, -50%);
   background: rgba(245, 243, 255, 0.92);
   color: var(--accent);
-  border: 1px solid rgba(124, 58, 237, 0.25);
+  border: 1px solid rgba(37, 99, 235, 0.25);
   box-shadow: var(--shadow-raised-sm);
   padding: 10px 14px;
   border-radius: 10px;

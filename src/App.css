@@ -3,7 +3,7 @@
   width: 100%;
   margin: 0;
   padding: 0;
-  background: radial-gradient(135deg, #F9F7FF 0%, #F0EBFF 55%, #EAE3FF 100%);
+  background: radial-gradient(135deg, #EFF6FF 0%, #DBEAFE 55%, #E0F2FE 100%);
 }
 
 /* ── App Header ────────────────────────────────────────────── */
@@ -69,7 +69,7 @@
 
 .header-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 6px 6px 14px #DDD6FE, -6px -6px 14px #FFFFFF;
+  box-shadow: 6px 6px 14px #BFDBFE, -6px -6px 14px #FFFFFF;
 }
 
 .header-btn-secondary {
@@ -92,7 +92,7 @@
 
 .header-btn-secondary:hover {
   transform: translateY(-1px);
-  box-shadow: 6px 6px 14px #DDD6FE, -6px -6px 14px #FFFFFF;
+  box-shadow: 6px 6px 14px #BFDBFE, -6px -6px 14px #FFFFFF;
 }
 
 .header-btn-danger {
@@ -150,7 +150,7 @@
 
 /* ── Avatar Card ────────────────────────────────────────────── */
 .selected-character {
-  background: linear-gradient(175deg, rgba(124,58,237,0.07) 0%, var(--bg-surface) 38%);
+  background: linear-gradient(175deg, rgba(37,99,235,0.07) 0%, var(--bg-surface) 38%);
   padding: 28px 20px;
   border-radius: var(--radius-lg);
   text-align: center;
@@ -168,10 +168,10 @@
   font-weight: 700;
   color: var(--accent);
   margin-bottom: 20px;
-  background: linear-gradient(135deg, rgba(124,58,237,0.12) 0%, rgba(6,182,212,0.10) 100%);
+  background: linear-gradient(135deg, rgba(37,99,235,0.11) 0%, rgba(8,145,178,0.09) 100%);
   padding: 6px 16px;
   border-radius: 100px;
-  border: 1px solid rgba(124,58,237,0.22);
+  border: 1px solid rgba(37,99,235,0.20);
   letter-spacing: 0.02em;
 }
 
@@ -187,8 +187,8 @@
   justify-content: center;
   background: var(--bg-elevated);
   box-shadow: var(--shadow-inset);
-  border: 3px solid rgba(124, 58, 237, 0.35);
-  outline: 6px solid rgba(124, 58, 237, 0.08);
+  border: 3px solid rgba(37, 99, 235, 0.35);
+  outline: 6px solid rgba(37, 99, 235, 0.08);
 }
 
 .selected-character img,
@@ -254,10 +254,10 @@
   color: var(--accent);
   margin-top: 4px;
   padding: 7px 22px;
-  background: linear-gradient(135deg, rgba(124,58,237,0.09) 0%, rgba(6,182,212,0.07) 100%);
+  background: linear-gradient(135deg, rgba(37,99,235,0.09) 0%, rgba(8,145,178,0.07) 100%);
   border-radius: 100px;
   box-shadow: var(--shadow-raised-sm);
-  border: 1px solid rgba(124,58,237,0.18);
+  border: 1px solid rgba(37,99,235,0.18);
 }
 
 .controls {

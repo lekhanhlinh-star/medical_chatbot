@@ -73,7 +73,7 @@
   margin-left: auto;
   background: linear-gradient(135deg, var(--accent) 0%, var(--accent-cyan) 100%);
   color: #ffffff;
-  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.24);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.22);
   border-bottom-right-radius: 5px;
   text-align: left;
 }
@@ -125,7 +125,7 @@
 }
 
 .chat-log::-webkit-scrollbar-thumb {
-  background: #C4B5FD;
+  background: #93C5FD;
   border-radius: 4px;
 }
 

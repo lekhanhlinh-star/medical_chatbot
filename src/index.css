@@ -1,24 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap');
 
 :root {
-  --bg-main: #F4F2FF;
-  --bg-surface: #FDFCFF;
+  --bg-main: #EFF6FF;
+  --bg-surface: #F8FBFF;
   --bg-elevated: #FFFFFF;
-  --text-primary: #1E1B4B;
-  --text-secondary: #5B21B6;
-  --accent: #7C3AED;
-  --accent-strong: #6D28D9;
-  --accent-cyan: #06B6D4;
-  --accent-cyan-strong: #0891B2;
+  --text-primary: #0C1A3D;
+  --text-secondary: #1E40AF;
+  --accent: #2563EB;
+  --accent-strong: #1D4ED8;
+  --accent-cyan: #0891B2;
+  --accent-cyan-strong: #0E7490;
   --success: #059669;
   --danger: #DC2626;
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  --shadow-raised: 8px 8px 20px #DDD6FE, -8px -8px 20px #FFFFFF;
-  --shadow-raised-sm: 4px 4px 10px #E2DAFF, -4px -4px 10px #FFFFFF;
-  --shadow-inset: inset 4px 4px 10px #DDD6FE, inset -4px -4px 10px #FFFFFF;
-  --border-soft: 1px solid #E4DCFB;
+  --shadow-raised: 8px 8px 20px #BFDBFE, -8px -8px 20px #FFFFFF;
+  --shadow-raised-sm: 4px 4px 10px #DBEAFE, -4px -4px 10px #FFFFFF;
+  --shadow-inset: inset 4px 4px 10px #BFDBFE, inset -4px -4px 10px #FFFFFF;
+  --border-soft: 1px solid #BFDBFE;
   --header-height: 62px;
 }
 

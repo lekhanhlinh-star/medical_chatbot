@@ -5,7 +5,7 @@
   width: 300px;
   height: calc(100vh - var(--header-height));
   background: var(--bg-surface);
-  box-shadow: 4px 0 24px rgba(124, 58, 237, 0.1);
+  box-shadow: 4px 0 24px rgba(37, 99, 235, 0.10);
   border-right: var(--border-soft);
   border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   padding: 20px;
@@ -45,8 +45,8 @@
 
 .character-item:hover {
   transform: translateY(-2px);
-  border-color: rgba(124, 58, 237, 0.3);
-  box-shadow: 6px 6px 16px #DDD6FE, -6px -6px 16px #FFFFFF;
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 6px 6px 16px #BFDBFE, -6px -6px 16px #FFFFFF;
 }
 
 .thumbnail {
@@ -54,7 +54,7 @@
   aspect-ratio: 1;
   border-radius: 10px;
   object-fit: cover;
-  border: 2px solid rgba(124, 58, 237, 0.15);
+  border: 2px solid rgba(37, 99, 235, 0.15);
 }
 
 .character-name {
