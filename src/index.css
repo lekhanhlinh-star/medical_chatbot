@@ -1,16 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap');
+
+:root {
+  --bg-main: #F4F2FF;
+  --bg-surface: #FDFCFF;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #1E1B4B;
+  --text-secondary: #5B21B6;
+  --accent: #7C3AED;
+  --accent-strong: #6D28D9;
+  --accent-cyan: #06B6D4;
+  --accent-cyan-strong: #0891B2;
+  --success: #059669;
+  --danger: #DC2626;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-raised: 8px 8px 20px #DDD6FE, -8px -8px 20px #FFFFFF;
+  --shadow-raised-sm: 4px 4px 10px #E2DAFF, -4px -4px 10px #FFFFFF;
+  --shadow-inset: inset 4px 4px 10px #DDD6FE, inset -4px -4px 10px #FFFFFF;
+  --border-soft: 1px solid #E4DCFB;
+  --header-height: 62px;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Microsoft JhengHei', 'PingFang TC', sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+html, body, #root {
   min-height: 100vh;
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
+body {
+  font-family: 'Figtree', 'Noto Sans', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 48%, white);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

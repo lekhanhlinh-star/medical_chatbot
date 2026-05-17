@@ -1,16 +1,19 @@
+import { Lightbulb } from 'lucide-react'
 import './SuggestedQuestions.css'
 
 function SuggestedQuestions({ currentQuestion, onQuestionClick }) {
-  // Don't render if no question
   if (!currentQuestion) {
     return null
   }
 
   return (
     <div className="suggested-questions">
-      <h3>💡 你可以問我：</h3>
+      <h3>
+        <Lightbulb size={14} />
+        你可以問我：
+      </h3>
       <div className="questions-container">
-        <button 
+        <button
           className="suggest-btn"
           onClick={() => onQuestionClick(currentQuestion)}
         >

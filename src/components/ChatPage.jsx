@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { LogOut, MessageSquareText, RotateCcw, Users, Volume2 } from 'lucide-react'
 import Sidebar from './Sidebar'
 import ChatBox from './ChatBox'
 import ChatInput from './ChatInput'
@@ -535,59 +536,60 @@ function ChatPage({ onReset, onLogout }) {
     URL.revokeObjectURL(url)
   }
 
+  const handleReset = () => {
+    setVideoUrl(null)
+    try {
+      if (audioRef.current) {
+        audioRef.current.pause()
+        audioRef.current.currentTime = 0
+        audioRef.current = null
+      }
+      if (audioURLRef.current) {
+        URL.revokeObjectURL(audioURLRef.current)
+        audioURLRef.current = null
+      }
+      if (videoRef.current) {
+        videoRef.current.pause()
+        videoRef.current.currentTime = 0
+      }
+    } catch (e) {}
+    localStorage.removeItem('selectedSpecialty')
+    localStorage.removeItem('selectedDoctor')
+    localStorage.removeItem('selectedRole')
+    localStorage.removeItem('selectedRoleName')
+    localStorage.removeItem('selectedGender')
+    onReset()
+  }
+
   return (
     <div className="container">
-      <button 
-        className="toggle-sidebar" 
-        onClick={() => setIsSidebarVisible(!isSidebarVisible)}
-      >
-        選擇醫事人員
-      </button>
+      <header className="app-header">
+        <div className="app-header-left">
+          <button
+            className="header-btn"
+            onClick={() => setIsSidebarVisible(!isSidebarVisible)}
+          >
+            <Users size={16} />
+            選擇醫事人員
+          </button>
+        </div>
 
-      <button 
-        className="back-to-selection"
-        onClick={() => {
-          // Stop any playing audio/video, then clear localStorage and go back to specialty selection
-          setVideoUrl(null)
-          try {
-            if (audioRef.current) {
-              audioRef.current.pause()
-              audioRef.current.currentTime = 0
-              audioRef.current = null
-            }
-            if (audioURLRef.current) {
-              URL.revokeObjectURL(audioURLRef.current)
-              audioURLRef.current = null
-            }
-            if (videoRef.current) {
-              videoRef.current.pause()
-              videoRef.current.currentTime = 0
-            }
-          } catch (e) {}
+        <div className="app-header-title">
+          <MessageSquareText size={18} />
+          醫療保健聊天系統
+        </div>
 
-          localStorage.removeItem('selectedSpecialty')
-          localStorage.removeItem('selectedDoctor')
-          localStorage.removeItem('selectedRole')
-          localStorage.removeItem('selectedRoleName')
-          localStorage.removeItem('selectedGender')
-          onReset()
-        }}
-      >
-        🔙 重新選擇教案
-      </button>
-      
-      <button 
-        className="logout-button-chat"
-        onClick={onLogout}
-        title="登出"
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <polyline points="16 17 21 12 16 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <line x1="21" y1="12" x2="9" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        </svg>
-        登出
-      </button>
+        <div className="app-header-right">
+          <button className="header-btn-secondary" onClick={handleReset}>
+            <RotateCcw size={15} />
+            重新選擇教案
+          </button>
+          <button className="header-btn-danger" onClick={onLogout}>
+            <LogOut size={15} />
+            登出
+          </button>
+        </div>
+      </header>
 
       <Sidebar
         isVisible={isSidebarVisible}
@@ -647,7 +649,8 @@ function ChatPage({ onReset, onLogout }) {
                       role="button"
                       aria-label="Unmute video"
                     >
-                      🔊 點擊解除靜音
+                      <Volume2 size={16} style={{display:'inline',marginRight:4}} />
+                      點擊解除靜音
                     </div>
                   )}
                 </>

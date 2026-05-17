@@ -1,3 +1,4 @@
+import { LoaderCircle } from 'lucide-react'
 import './LoadingDialog.css'
 
 function LoadingDialog({ isVisible }) {
@@ -5,7 +6,10 @@ function LoadingDialog({ isVisible }) {
 
   return (
     <div className="loading-dialog">
-      ⏳ Processing...
+      <div className="loading-dialog-content">
+        <LoaderCircle size={18} className="loading-spinner" />
+        Processing...
+      </div>
     </div>
   )
 }
