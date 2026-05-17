@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  frontend:
+    build: .
+    container_name: chatbot_healthcare_frontend
+    image: linh2002/chatbot_healthcare_frontend
+    ports:
+      - "3000:3000"  # React/Vite dev server mặc định 3000
+    env_file:
+      - .env.local    # load biến môi trường từ file này
+    restart: unless-stopped

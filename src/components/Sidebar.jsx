@@ -7,18 +7,18 @@ function Sidebar({ isVisible, onSelectCharacter }) {
   // Define characters for each specialty
   const charactersBySpecialty = {
     ppd: [
-      { src: 'https://img.freepik.com/premium-photo/young-asian-male-doctor-hospital_880492-1521.jpg', alt: '藥劑師', role: 'pharmacist', gender: 'male' },
+      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
       { src: 'https://img.freepik.com/premium-photo/portrait-smiling-young-asian-doctor-hospital-hallway_917313-8837.jpg', alt: '精神科醫師', role: 'psychiatrist', gender: 'male' },
-      { src: 'https://img.freepik.com/premium-photo/young-asian-female-doctor_1114244-555.jpg', alt: '心理諮商師', role: 'counselor', gender: 'female' },
-      { src: 'https://img.freepik.com/premium-photo/asian-woman-doctor-with-stethoscope-hospital_1009902-10009.jpg', alt: '社工師', role: 'social_worker', gender: 'female' }
+      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/Generated+Image+January+02%2C+2026+-+10_49AM.png', alt: '諮商心理師', role: 'counselor', gender: 'female' },
+      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/Generated+Image+January+02%2C+2026+-+10_31AM.png', alt: '社工師', role: 'social_worker', gender: 'female' }
     ],
     gdm: [
-      { src: 'https://img.freepik.com/premium-photo/young-asian-male-doctor-hospital_880492-1521.jpg', alt: '藥劑師', role: 'pharmacist', gender: 'male' },
-      { src: 'https://img.freepik.com/premium-photo/young-asian-female-doctor_1114244-555.jpg', alt: '營養師', role: 'dietitian', gender: 'female' }
+      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
+      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
     ],
     ckd: [
-      { src: 'https://img.freepik.com/premium-photo/portrait-smiling-young-asian-doctor-hospital-hallway_917313-8837.jpg', alt: '藥劑師', role: 'pharmacist', gender: 'male' },
-      { src: 'https://img.freepik.com/premium-photo/young-asian-male-doctor-hospital_880492-1521.jpg', alt: '營養師', role: 'dietitian', gender: 'female' }
+      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
+      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
     ]
   }
   
@@ -33,7 +33,7 @@ function Sidebar({ isVisible, onSelectCharacter }) {
           <div
             key={index}
             className="character-item"
-            onClick={() => onSelectCharacter(char.src, char.role, char.gender)}
+            onClick={() => onSelectCharacter(char.src, char.role, char.gender, char.alt)}
           >
             <img
               src={char.src}

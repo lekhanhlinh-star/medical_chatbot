@@ -11,22 +11,23 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: {
+      host: true,
       port: 3000,
       proxy: {
         '/api': {
-          target: 'https://kwqhnx76ykjrf6.api.runpod.ai',
+          target: 'https://knyts8oim9wguv.api.runpod.ai',
           changeOrigin: true
         },
         '/ask': {
-          target: 'https://kwqhnx76ykjrf6.api.runpod.ai',
+          target: 'https://knyts8oim9wguv.api.runpod.ai',
           changeOrigin: true
         },
         '/upload': {
-          target: 'https://kwqhnx76ykjrf6.api.runpod.ai',
+          target: 'https://knyts8oim9wguv.api.runpod.ai',
           changeOrigin: true
         },
         '/static': {
-          target: 'https://kwqhnx76ykjrf6.api.runpod.ai',
+          target: 'https://knyts8oim9wguv.api.runpod.ai',
           changeOrigin: true,
           headers: {
             ...(AUTH ? { Authorization: `Bearer ${AUTH}` } : {})
@@ -50,6 +51,7 @@ export default defineConfig(({ mode }) => {
       },
       allowedHosts: [
         'localhost',
+        'chatbot-healthcare-frontend.onrender.com',
         '.trycloudflare.com'
       ]
     }

@@ -27,7 +27,7 @@ export const sendMessage = async (question, role, gender, modelType, responseWit
   formData.append('role', role)
   formData.append('gender', gender)
   formData.append('model_type', modelType)
-  formData.append('responseWithAudio', "false" ) // always false for now
+  formData.append('responseWithAudio', false) // always false for now
 
   // Use relative URL to leverage Vite proxy
   const response = await api.post('/ask', formData, {
@@ -48,6 +48,7 @@ export const uploadAudio = async (audioBlob) => {
       'Content-Type': 'multipart/form-data'
     }
   })
+  console.log('Audio upload response:', response.data)
   return response.data
 }
 
