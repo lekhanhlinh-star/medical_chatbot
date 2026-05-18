@@ -1,9 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
-import { LogOut, MessageSquareText, RotateCcw, Users, Volume2 } from 'lucide-react'
+import { LogOut, MessageSquareText, RotateCcw, Volume2 } from 'lucide-react'
 import Sidebar from './Sidebar'
 import ChatBox from './ChatBox'
 import ChatInput from './ChatInput'
-import SuggestedQuestions from './SuggestedQuestions'
 import LoadingDialog from './LoadingDialog'
 import { getInitialData, sendMessage, uploadAudio } from '../services/api'
 import { createTalkAndWait, createTalkWithText, waitForCompletion } from '../services/did'
@@ -564,19 +563,9 @@ function ChatPage({ onReset, onLogout }) {
   return (
     <div className="container">
       <header className="app-header">
-        <div className="app-header-left">
-          <button
-            className="header-btn"
-            onClick={() => setIsSidebarVisible(!isSidebarVisible)}
-          >
-            <Users size={16} />
-            選擇醫事人員
-          </button>
-        </div>
-
         <div className="app-header-title">
           <MessageSquareText size={18} />
-          醫療保健聊天系統
+          AI虛擬病患問診學習系統
         </div>
 
         <div className="app-header-right">
@@ -657,7 +646,7 @@ function ChatPage({ onReset, onLogout }) {
               )}
             </div>
             <div className="role-name">
-              {selectedRoleName}
+              AI虛擬病人
             </div>
           </div>
         </div>
@@ -681,13 +670,6 @@ function ChatPage({ onReset, onLogout }) {
               setResponseWithAudio={setResponseWithAudio}
             />
 
-            <SuggestedQuestions
-              currentQuestion={currentQuestion}
-              onQuestionClick={(question) => {
-                handleSendMessage(question, responseWithAudio)
-                handleQuestionChange()
-              }}
-            />
             </div>
           </div>
         </div>

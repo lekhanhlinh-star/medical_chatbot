@@ -6,8 +6,8 @@ function SpecialtySelection({ onSelect, onLogout }) {
     {
       id: 'gdm',
       title: 'GDM: å¦Šå¨ æœŸç³–å°¿ç—…æ•™æ¡ˆ',
-      image: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg',
-      doctorImage: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg',
+      image: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/GDM_patient.png',
+      doctorImage: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/GDM_patient.png',
       roleName: 'è—¥å¸«',
       roleType: 'pharmacist',
       roleGender: 'male'
@@ -15,8 +15,8 @@ function SpecialtySelection({ onSelect, onLogout }) {
     {
       id: 'ppd',
       title: 'PPD: ç”¢å¾Œæ†‚é¬±ç—‡æ•™æ¡ˆ',
-      image: 'https://img.freepik.com/premium-photo/portrait-smiling-young-asian-doctor-hospital-hallway_917313-8837.jpg',
-      doctorImage: 'https://img.freepik.com/premium-photo/portrait-smiling-young-asian-doctor-hospital-hallway_917313-8837.jpg',
+      image: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/PPD_patient.png',
+      doctorImage: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/PPD_patient.png',
       roleName: 'ç²¾ç¥žç§‘é†«å¸«',
       roleType: 'psychiatrist',
       roleGender: 'male'
@@ -24,8 +24,8 @@ function SpecialtySelection({ onSelect, onLogout }) {
     {
       id: 'ckd',
       title: 'CKD: æ…¢æ€§è…Žè‡Ÿç—…æ•™æ¡ˆ',
-      image: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png',
-      doctorImage: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png',
+      image: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/CKD_patient.png',
+      doctorImage: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/CKD_patient.png',
       roleName: 'ç‡Ÿé¤Šå¸«',
       roleType: 'dietitian',
       roleGender: 'female'
@@ -74,9 +74,9 @@ function SpecialtySelection({ onSelect, onLogout }) {
       </button>
 
       <div className="specialty-content">
-        <h1>é¸æ“‡è·¨é ˜åŸŸåœ˜éšŠåˆä½œç…§è­·æ•™æ¡ˆ</h1>
+        <h1>AI虛擬病患問診學習系統教案</h1>
 
-        <p className="specialty-subtitle">跨領域團隊合作照護教案</p>
+        <p className="specialty-subtitle">AI虛擬病患問診學習系統教案</p>
         <p className="specialty-instruction">請選擇要進行情境模擬的教學方案</p>
         <div className="specialty-list">
           {specialties.map((specialty) => (
