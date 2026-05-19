@@ -8,6 +8,12 @@ import { getInitialData, sendMessage, uploadAudio } from '../services/api'
 import { createTalkAndWait, createTalkWithText, waitForCompletion } from '../services/did'
 import './ChatPage.css'
 
+const INITIAL_PATIENT_MESSAGES = {
+  gdm: '醫生你好……我就是……上次抽血，說我那個血糖測試不太好？護士說要來跟醫生談一下。其實我覺得我整個人還好啦，沒有什麼特別不舒服……',
+  ppd: '你好……其實……我也不知道該從哪裡說起……我……我最近都睡不著……',
+  ckd: '醫生你好……那個，我上次公司體檢報告說什麼肌酸太高，叫我來看腎臟科……'
+}
+
 function ChatPage({ onReset, onLogout }) {
   console.log('ChatPage rendering...')
 
@@ -20,8 +26,9 @@ function ChatPage({ onReset, onLogout }) {
     }
   }
 
+  const selectedSpecialty = localStorage.getItem('selectedSpecialty') || 'gdm'
   const [messages, setMessages] = useState([
-    makeMessage('bot', '您好！我可以為您提供什麼協助？')
+    makeMessage('bot', INITIAL_PATIENT_MESSAGES[selectedSpecialty] || '您好……')
   ])
   const [selectedImg, setSelectedImg] = useState()
   const [selectedRole, setSelectedRole] = useState('pharmacist')
