@@ -5,28 +5,37 @@ function SpecialtySelection({ onSelect, onLogout }) {
   const specialties = [
     {
       id: 'gdm',
-      title: 'GDM: å¦Šå¨ æœŸç³–å°¿ç—…æ•™æ¡ˆ',
+      title: 'GDM: 妊娠期糖尿病教案',
       image: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/GDM_patient.png',
       doctorImage: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/GDM_patient.png',
-      roleName: 'è—¥å¸«',
+      roleName: '藥師',
+      roleType: 'pharmacist',
+      roleGender: 'male'
+    },
+    {
+      id: 'gdm2',
+      title: 'GDM2: 妊娠期糖尿病教案2',
+      image: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/GDM2_patient.png',
+      doctorImage: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/GDM2_patient.png',
+      roleName: '藥師',
       roleType: 'pharmacist',
       roleGender: 'male'
     },
     {
       id: 'ppd',
-      title: 'PPD: ç”¢å¾Œæ†‚é¬±ç—‡æ•™æ¡ˆ',
+      title: 'PPD: 產後憂鬱症教案',
       image: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/PPD_patient.png',
       doctorImage: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/PPD_patient.png',
-      roleName: 'ç²¾ç¥žç§‘é†«å¸«',
+      roleName: '精神科醫師',
       roleType: 'psychiatrist',
       roleGender: 'male'
     },
     {
       id: 'ckd',
-      title: 'CKD: æ…¢æ€§è…Žè‡Ÿç—…æ•™æ¡ˆ',
+      title: 'CKD: 慢性腎臟病教案',
       image: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/CKD_patient.png',
       doctorImage: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/CKD_patient.png',
-      roleName: 'ç‡Ÿé¤Šå¸«',
+      roleName: '營養師',
       roleType: 'dietitian',
       roleGender: 'female'
     }
@@ -34,6 +43,7 @@ function SpecialtySelection({ onSelect, onLogout }) {
 
   const SPECIALTY_LABELS = {
     gdm: { label: '妊娠期糖尿病教案', roleName: '藥師' },
+    gdm2: { label: '妊娠期糖尿病教案2', roleName: '藥師' },
     ppd: { label: '產後憂鬱症教案', roleName: '精神科醫師' },
     ckd: { label: '慢性腎臟病教案', roleName: '營養師' },
   }

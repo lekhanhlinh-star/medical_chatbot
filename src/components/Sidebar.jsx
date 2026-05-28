@@ -16,6 +16,10 @@ function Sidebar({ isVisible, onSelectCharacter }) {
       { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
       { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
     ],
+    gdm2: [
+      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
+      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
+    ],
     ckd: [
       { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
       { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
