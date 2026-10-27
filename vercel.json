@@ -2,19 +2,19 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://knyts8oim9wguv.api.runpod.ai/api/:path*"
+      "destination": "http://140.115.59.61:8433/api/:path*"
     },
     {
       "source": "/ask",
-      "destination": "https://knyts8oim9wguv.api.runpod.ai/ask"
+      "destination": "http://140.115.59.61:8433/ask"
     },
     {
       "source": "/upload",
-      "destination": "https://knyts8oim9wguv.api.runpod.ai/upload"
+      "destination": "http://140.115.59.61:8433/upload"
     },
     {
       "source": "/static/:path*",
-      "destination": "https://knyts8oim9wguv.api.runpod.ai/static/:path*"
+      "destination": "http://140.115.59.61:8433/static/:path*"
     },
     {
       "source": "/d-id/:path*",
