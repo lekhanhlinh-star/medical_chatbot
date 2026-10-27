@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import LoginPage from './components/LoginPage'
-import ChatPage from './components/ChatPage'
+import ChatPage from './components/PatientChatPage'
 import SpecialtySelection from './components/SpecialtySelection'
 // import StreamingDemo from './components/StreamingDemo'
 import './App.css'

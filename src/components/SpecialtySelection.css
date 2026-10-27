@@ -63,10 +63,6 @@
   font-size: 0.92rem;
   margin-bottom: 28px;
 }
-  color: #6B7280;
-  font-size: 0.92rem;
-  margin-bottom: 28px;
-}
 
 .specialty-list {
   display: grid;
@@ -256,3 +252,7 @@
     font-size: 1.22rem;
   }
 }
+
+.specialty-item { width: 100%; font: inherit; color: inherit; }
+.specialty-item:disabled { opacity: .5; cursor: not-allowed; }
+.specialty-container { padding-top: 80px; }

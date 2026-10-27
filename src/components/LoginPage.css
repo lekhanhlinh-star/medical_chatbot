@@ -213,10 +213,6 @@
     padding: 14px 24px 20px;
   }
 }
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-}
 
 /* ── Left Brand Panel ───────────────────────────────────── */
 .login-brand {

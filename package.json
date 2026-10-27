@@ -9,7 +9,7 @@
     "proxy": "node server/dev-proxy.js"
   },
   "dependencies": {
-    "@d-id/client-sdk": "^1.1.15",
+    "@d-id/client-sdk": "3.0.8",
     "axios": "^1.6.0",
     "express": "^4.18.2",
     "lucide-react": "^0.555.0",
