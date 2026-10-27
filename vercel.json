@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/api/login", "destination": "/api/login" },
     {
       "source": "/api/:path*",
       "destination": "http://140.115.59.61:8433/api/:path*"

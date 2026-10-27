@@ -9,13 +9,20 @@ function App() {
   console.log('App component rendering...')
   
   const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const [checkingSession, setCheckingSession] = useState(true)
   const [currentView, setCurrentView] = useState('selection') // 'selection', 'chat', 'streaming'
   const [selectedSpecialtyId, setSelectedSpecialtyId] = useState(null)
   
   // Check login status on mount
   useEffect(() => {
-    const loggedIn = localStorage.getItem('isLoggedIn') === 'true'
-    setIsLoggedIn(loggedIn)
+    let active = true
+    localStorage.removeItem('isLoggedIn')
+    fetch('/api/login', { credentials: 'same-origin', cache: 'no-store' })
+      .then(response => response.ok ? response.json() : { authenticated: false })
+      .then(data => { if (active) setIsLoggedIn(data.authenticated === true) })
+      .catch(() => { if (active) setIsLoggedIn(false) })
+      .finally(() => { if (active) setCheckingSession(false) })
+    return () => { active = false }
   }, [])
   
   // Check if URL has ?demo=streaming parameter
@@ -45,7 +52,14 @@ function App() {
     setIsLoggedIn(true)
   }
   
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    try {
+      const response = await fetch('/api/login', { method: 'DELETE', credentials: 'same-origin' })
+      if (!response.ok) throw new Error('Logout failed')
+    } catch {
+      window.alert('登出失敗，請稍後再試。')
+      return
+    }
     localStorage.removeItem('isLoggedIn')
     localStorage.removeItem('username')
     localStorage.removeItem('selectedSpecialty')
@@ -57,6 +71,8 @@ function App() {
     setCurrentView('selection')
   }
   
+  if (checkingSession) return <div className="app" role="status">載入中…</div>
+
   // If not logged in, show login page
   if (!isLoggedIn) {
     return (

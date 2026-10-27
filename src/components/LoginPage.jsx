@@ -13,18 +13,23 @@ function LoginPage({ onLoginSuccess }) {
     setError('')
     setIsLoading(true)
 
-    const VALID_ACCOUNTS = {
-      'KMUCHMH': '12345678',
-      'KMU_Specialist': 'KmuHosp#2026Secure',
-    }
-
-    if (VALID_ACCOUNTS[username] && VALID_ACCOUNTS[username] === password) {
-      localStorage.setItem('isLoggedIn', 'true')
-      localStorage.setItem('username', username)
-      setIsLoading(false)
+    try {
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      })
+      const data = await response.json()
+      if (!response.ok || !data.success) {
+        setError(data.error || '登入失敗，請稍後再試。')
+        return
+      }
+      localStorage.setItem('username', data.username)
       onLoginSuccess()
-    } else {
-      setError('帳號或密碼錯誤，請重新輸入')
+    } catch {
+      setError('無法連接登入服務，請稍後再試。')
+    } finally {
       setIsLoading(false)
     }
   }
