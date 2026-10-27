@@ -13,7 +13,12 @@ function LoginPage({ onLoginSuccess }) {
     setError('')
     setIsLoading(true)
 
-    if (username === 'KMUCHMH' && password === '12345678') {
+    const VALID_ACCOUNTS = {
+      'KMUCHMH': '12345678',
+      'KMU_Specialist': 'KmuHosp#2026Secure',
+    }
+
+    if (VALID_ACCOUNTS[username] && VALID_ACCOUNTS[username] === password) {
       localStorage.setItem('isLoggedIn', 'true')
       localStorage.setItem('username', username)
       setIsLoading(false)
