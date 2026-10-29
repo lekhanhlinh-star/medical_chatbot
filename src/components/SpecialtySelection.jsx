@@ -56,7 +56,6 @@ function SpecialtySelection({ onSelect, onLogout }) {
                 className="specialty-avatar"
               />
               <div className="specialty-info">
-                <span className="specialty-id-badge">{specialty.id.toUpperCase()}</span>
                 <h3>{specialty.title}</h3>
               </div>
             </div>
