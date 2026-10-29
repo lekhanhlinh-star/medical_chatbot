@@ -50,6 +50,7 @@ function ChatPage({ onReset, onLogout }) {
   const [streamState, setStreamState] = useState('new')
   const [streamError, setStreamError] = useState('')
   const [streamPlaying, setStreamPlaying] = useState(false)
+  const [presenter, setPresenter] = useState(null)
   const [streamAttempt, setStreamAttempt] = useState(0)
   const [videoMuted, setVideoMuted] = useState(true)
   // keep track of currently playing audio so we can stop it when needed
@@ -154,16 +155,18 @@ function ChatPage({ onReset, onLogout }) {
     }
     let active = true
     setStreamError('')
+    setPresenter(null)
     const session = createPatientStream({
       ...getPatientStreamConfig(selectedSpecialty),
       video: videoRef.current,
-      onState: state => { if (active) setStreamState(state) },
+      onState: state => { if (active) { setStreamState(state); if (state === 'connected') setStreamError('') } },
+      onPresenter: value => { if (active) setPresenter(value) },
       onVideo: state => { if (active) setStreamPlaying(state === 'START') },
-      onError: error => {
+      onError: (error, context) => {
         if (active) {
           setStreamError('即時影像連線失敗，文字對話仍可使用。請重試。')
           setStreamPlaying(false)
-          console.error('Patient stream failed:', error)
+          console.error('Patient stream failed:', error, context)
         }
       }
     })
@@ -343,7 +346,11 @@ function ChatPage({ onReset, onLogout }) {
           <div className="selected-character">
             <h2 className="lesson-title">教案名稱: {getPatientCase(selectedSpecialty).title}</h2>
             <div className="avatar-video-container">
-              <img src={selectedImg} alt="AI虛擬病人" className={streamPlaying ? 'avatar-hidden' : ''} />
+              <img src={presenter?.source_url || presenter?.thumbnail || selectedImg} alt="AI虛擬病人"
+                className={streamPlaying || (responseWithAudio && presenter?.idle_video) ? 'avatar-hidden' : ''} />
+              {responseWithAudio && presenter?.idle_video && <video src={presenter.idle_video}
+                className="talking-face-video" autoPlay loop muted playsInline
+                style={{ display: streamPlaying ? 'none' : 'block' }} aria-label="病患待機影像" />}
               <video ref={videoRef} className="talking-face-video" autoPlay playsInline
                 muted={videoMuted} style={{ display: streamPlaying ? 'block' : 'none' }}
                 aria-label="病患即時影像" />

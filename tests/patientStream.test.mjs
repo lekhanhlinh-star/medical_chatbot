@@ -36,7 +36,7 @@ test('leaving a room while SDK loads disconnects late manager without connecting
   gate.resolve({ connect: async () => { connects++ }, disconnect: async () => { disconnects++ } })
   await assert.rejects(pending, /closed/)
   assert.equal(connects, 0)
-  assert.ok(disconnects > 0)
+  assert.equal(disconnects, 1)
 })
 
 test('network errors reach caller instead of being treated as successful speech', async () => {
@@ -57,4 +57,61 @@ test('failed connection can retry and rooms use separate managers', async () => 
   await b.connect()
   assert.equal(attempts, 3)
   await Promise.all([a.disconnect(), b.disconnect()])
+})
+
+test('room closed during connect is released once, after connection settles', async () => {
+  const gate = deferred()
+  let closes = 0
+  const session = createPatientStream({ agentId: 'gdm', clientKey: 'key', video: video() }, async () => ({
+    connect: () => gate.promise, disconnect: async () => { closes++ }
+  }))
+  const pending = session.connect()
+  await Promise.resolve()
+  await session.disconnect()
+  assert.equal(closes, 0)
+  gate.resolve()
+  await assert.rejects(pending, /closed/)
+  await session.disconnect()
+  assert.equal(closes, 1)
+})
+
+test('expired speak session reconnects once and repeats only the rejected answer', async () => {
+  let reconnects = 0, speaks = 0
+  const answers = []
+  const session = createPatientStream({ agentId: 'gdm', clientKey: 'key', video: video() }, async () => ({
+    connect: async () => {}, disconnect: async () => {}, reconnect: async () => { reconnects++ },
+    speak: async value => { answers.push(value.input); if (++speaks === 1) throw new Error('missing or invalid session_id') }
+  }))
+  await session.speak('我今年38歲。')
+  assert.equal(reconnects, 1)
+  assert.deepEqual(answers, ['我今年38歲。', '我今年38歲。'])
+  await session.disconnect()
+})
+
+test('disconnected transport uses SDK reconnect and presenter belongs to selected agent', async () => {
+  let callbacks, reconnects = 0, actualPresenter
+  const presenter = { source_url: 'patient.png', idle_video: 'patient.mp4' }
+  const session = createPatientStream({ agentId: 'ckd2', clientKey: 'key', video: video(), onPresenter: value => { actualPresenter = value } }, async (_, options) => {
+    callbacks = options.callbacks
+    return { agent: { presenter }, connect: async () => {}, reconnect: async () => { reconnects++ }, disconnect: async () => {}, speak: async () => {} }
+  })
+  await session.connect()
+  callbacks.onConnectionStateChange('disconnected')
+  await session.speak('你好，醫生。')
+  assert.equal(reconnects, 1)
+  assert.deepEqual(actualPresenter, presenter)
+  await session.disconnect()
+})
+
+test('persistent session errors retry only once; short answers do not call D-ID', async () => {
+  let speaks = 0
+  const session = createPatientStream({ agentId: 'gdm', clientKey: 'key', video: video() }, async () => ({
+    connect: async () => {}, reconnect: async () => {}, disconnect: async () => {},
+    speak: async () => { speaks++; throw new Error('Invalid or missing session_id') }
+  }))
+  await session.speak('好')
+  assert.equal(speaks, 0)
+  await assert.rejects(session.speak('你好，醫生。'), /session_id/)
+  assert.equal(speaks, 2)
+  await session.disconnect()
 })
