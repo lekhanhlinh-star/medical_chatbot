@@ -2,14 +2,14 @@ import { Download, Mic, Send, Square } from 'lucide-react'
 import { useRef, useState } from 'react'
 import './ChatInput.css'
 
-function ChatInput({ onSendMessage, onAudioUpload, onDownloadChatLog, responseWithAudio, setResponseWithAudio }) {
+function ChatInput({ disabled = false, onSendMessage, onAudioUpload, onDownloadChatLog, responseWithAudio, setResponseWithAudio }) {
   const [inputText, setInputText] = useState('')
   const [isRecording, setIsRecording] = useState(false)
   const mediaRecorderRef = useRef(null)
   const audioChunksRef = useRef([])
 
   const handleSend = () => {
-    if (inputText.trim()) {
+    if (!disabled && inputText.trim()) {
       onSendMessage(inputText.trim(), !!responseWithAudio)
       setInputText('')
     }
@@ -71,11 +71,11 @@ function ChatInput({ onSendMessage, onAudioUpload, onDownloadChatLog, responseWi
           onKeyPress={handleKeyPress}
           placeholder="請輸入訊息..."
         />
-        <button onClick={handleSend} className="send-btn">
+        <button disabled={disabled} onClick={handleSend} className="send-btn">
           <Send size={16} />
           發送
         </button>
-        <button onClick={handleMicClick} className={`mic-btn ${isRecording ? 'recording' : ''}`}>
+        <button disabled={disabled && !isRecording} onClick={handleMicClick} className={`mic-btn ${isRecording ? 'recording' : ''}`}>
           {isRecording ? <Square size={16} /> : <Mic size={16} />}
         </button>
       </div>
