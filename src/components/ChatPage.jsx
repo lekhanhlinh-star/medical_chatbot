@@ -6,14 +6,12 @@ import ChatInput from './ChatInput'
 import LoadingDialog from './LoadingDialog'
 import { getInitialData, sendMessage, uploadAudio } from '../services/api'
 import { createTalkAndWait, createTalkWithText, waitForCompletion } from '../services/did'
-import { getPatientCase } from '../data/patientCases'
 import './ChatPage.css'
 
 const INITIAL_PATIENT_MESSAGES = {
   gdm: '醫生你好……我就是……上次抽血，說我那個血糖測試不太好？護士說要來跟醫生談一下。其實我覺得我整個人還好啦，沒有什麼特別不舒服……',
   ppd: '你好……其實……我也不知道該從哪裡說起……我……我最近都睡不著……',
   ckd: '醫生你好……那個，我上次公司體檢報告說什麼肌酸太高，叫我來看腎臟科……',
-  ckd2: '醫生您好……',
   gdm2: '醫生好，就……上次喝糖水的檢查沒過，而且醫生說寶寶好像有點大，叫我來看看。'
 }
 
@@ -598,7 +596,7 @@ function ChatPage({ onReset, onLogout }) {
       <main className="main-content">
         <div className="left-column">
           <div className="selected-character">
-            <h2 className="lesson-title">教案名稱: {getPatientCase(selectedSpecialty).title}</h2>
+            <h2 className="lesson-title">教案名稱: {localStorage.getItem('selectedSpecialty')?.toUpperCase() || 'GDM'}</h2>
             <div className="avatar-video-container">
               <img 
                 src={selectedImg} 

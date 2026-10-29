@@ -27,7 +27,7 @@ function Sidebar({ isVisible, onSelectCharacter }) {
   }
   
   // Get characters for current specialty
-  const characters = charactersBySpecialty[selectedSpecialty === 'ckd2' ? 'ckd' : selectedSpecialty] || charactersBySpecialty.gdm
+  const characters = charactersBySpecialty[selectedSpecialty] || charactersBySpecialty.gdm
 
   return (
     <aside className={`sidebar ${isVisible ? '' : 'hidden'}`}>
