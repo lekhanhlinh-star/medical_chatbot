@@ -90,9 +90,9 @@ function LoginPage({ onLoginSuccess }) {
         </div>
 
         <div className="login-card-footer">
-          <span className="login-tag">GDM 妊娠糖尿病</span>
-          <span className="login-tag">PPD 產後憂鬱</span>
-          <span className="login-tag">CKD 慢性腎病</span>
+          <span className="login-tag">五個教案</span>
+          <span className="login-tag">虛擬病患</span>
+          <span className="login-tag">問診練習</span>
         </div>
       </div>
     </div>
