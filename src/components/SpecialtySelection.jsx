@@ -44,7 +44,7 @@ function SpecialtySelection({ onSelect, onLogout }) {
         <p className="specialty-subtitle">AI虛擬病患問診學習系統教案</p>
         <p className="specialty-instruction">請選擇要進行情境模擬的教學方案</p>
         <div className="specialty-list">
-          {PATIENT_CASES.map((specialty, index) => (
+          {PATIENT_CASES.map((specialty) => (
             <div
               key={specialty.id}
               className="specialty-item"
@@ -56,7 +56,7 @@ function SpecialtySelection({ onSelect, onLogout }) {
                 className="specialty-avatar"
               />
               <div className="specialty-info">
-                <span className="specialty-id-badge">教案 {index + 1}</span>
+                <span className="specialty-id-badge">{specialty.id.toUpperCase()}</span>
                 <h3>{specialty.title}</h3>
               </div>
             </div>
