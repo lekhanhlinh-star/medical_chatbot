@@ -365,8 +365,9 @@ function ChatPage({ onReset, onLogout }) {
                 onError={() => setLiveReady(false)} muted={videoMuted}
                 style={{ opacity: streamPlaying && liveReady ? 1 : 0, pointerEvents: 'none' }}
                 aria-label="病患即時影像" />
+            </div>
               {responseWithAudio && videoMuted && (
-                <button className="unmute-overlay" onClick={() => {
+                <button className="avatar-sound-button" onClick={() => {
                   setVideoMuted(false)
                   if (videoRef.current) {
                     videoRef.current.muted = false
@@ -374,7 +375,6 @@ function ChatPage({ onReset, onLogout }) {
                   }
                 }}><Volume2 size={16} />點擊開啟聲音</button>
               )}
-            </div>
             {responseWithAudio && <p role="status" className="stream-status">
               {streamError || (streamPlaying ? '即時影像播放中' : streamState === 'connected' ? '即時影像已連線' : ['fail', 'closed', 'disconnected'].includes(streamState) ? '即時影像已斷線' : '正在連接即時影像…')}
             </p>}
