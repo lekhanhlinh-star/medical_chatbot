@@ -51,6 +51,8 @@ function ChatPage({ onReset, onLogout }) {
   const [streamError, setStreamError] = useState('')
   const [streamPlaying, setStreamPlaying] = useState(false)
   const [presenter, setPresenter] = useState(null)
+  const [idleReady, setIdleReady] = useState(false)
+  const [liveReady, setLiveReady] = useState(false)
   const [streamAttempt, setStreamAttempt] = useState(0)
   const [videoMuted, setVideoMuted] = useState(true)
   // keep track of currently playing audio so we can stop it when needed
@@ -156,6 +158,8 @@ function ChatPage({ onReset, onLogout }) {
     let active = true
     setStreamError('')
     setPresenter(null)
+    setIdleReady(false)
+    setLiveReady(false)
     const session = createPatientStream({
       ...getPatientStreamConfig(selectedSpecialty),
       video: videoRef.current,
@@ -346,13 +350,20 @@ function ChatPage({ onReset, onLogout }) {
           <div className="selected-character">
             <h2 className="lesson-title">教案名稱: {getPatientCase(selectedSpecialty).title}</h2>
             <div className="avatar-video-container">
-              <img src={presenter?.source_url || presenter?.thumbnail || selectedImg} alt="AI虛擬病人"
-                className={streamPlaying || (responseWithAudio && presenter?.idle_video) ? 'avatar-hidden' : ''} />
-              {responseWithAudio && presenter?.idle_video && <video src={presenter.idle_video}
+              <img src={presenter?.source_url || presenter?.thumbnail || selectedImg || getPatientCase(selectedSpecialty).image}
+                alt="AI虛擬病人" onError={event => {
+                  const fallback = getPatientCase(selectedSpecialty).image
+                  if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback
+                }} />
+              {responseWithAudio && presenter?.idle_video && <video key={presenter.idle_video} src={presenter.idle_video}
                 className="talking-face-video" autoPlay loop muted playsInline
-                style={{ display: streamPlaying ? 'none' : 'block' }} aria-label="病患待機影像" />}
+                onPlaying={() => setIdleReady(true)} onError={() => setIdleReady(false)}
+                style={{ opacity: idleReady && !(streamPlaying && liveReady) ? 1 : 0, pointerEvents: 'none' }}
+                aria-label="病患待機影像" />}
               <video ref={videoRef} className="talking-face-video" autoPlay playsInline
-                muted={videoMuted} style={{ display: streamPlaying ? 'block' : 'none' }}
+                onPlaying={() => setLiveReady(true)} onEmptied={() => setLiveReady(false)}
+                onError={() => setLiveReady(false)} muted={videoMuted}
+                style={{ opacity: streamPlaying && liveReady ? 1 : 0, pointerEvents: 'none' }}
                 aria-label="病患即時影像" />
               {responseWithAudio && videoMuted && (
                 <button className="unmute-overlay" onClick={() => {
