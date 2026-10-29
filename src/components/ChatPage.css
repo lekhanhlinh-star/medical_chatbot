@@ -56,25 +56,29 @@
   border-top: 2px solid rgba(37, 99, 235, 0.08);
 }
 
-.unmute-overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(245, 243, 255, 0.92);
-  color: var(--accent);
-  border: 1px solid rgba(37, 99, 235, 0.25);
-  box-shadow: var(--shadow-raised-sm);
-  padding: 10px 14px;
-  border-radius: 10px;
+.avatar-sound-button {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  background: #fff;
+  color: #1d4ed8;
   cursor: pointer;
   font-size: 0.82rem;
-  font-weight: 600;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
+}
+
+.selected-character .avatar-video-container {
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+
+.selected-character .talking-face-video {
+  border: 0;
 }
 
 .avatar-hidden {
