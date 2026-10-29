@@ -123,25 +123,29 @@ function ChatPage({ onReset, onLogout }) {
     }
   }, [])
 
-  // Global user interaction handler: if the user clicks anywhere, remember it and allow unmuted autoplay for future videos.
+  // Each new video needs a real user gesture; a saved flag cannot unmute it.
+  const enableAvatarAudio = () => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = false
+    video.volume = 1
+    setVideoMuted(false)
+    video.play().catch(error => {
+      if (error.name === 'NotAllowedError' && roomActiveRef.current) {
+        video.muted = true
+        setVideoMuted(true)
+      }
+    })
+  }
+
   useEffect(() => {
-    const stored = localStorage.getItem('allowAudioAutoplay') === 'true'
-    if (stored) return // already allowed
-
-    const onFirstInteraction = () => {
-      try {
-        localStorage.setItem('allowAudioAutoplay', 'true')
-        // Unmute current video if present
-        if (videoRef.current) {
-          try { videoRef.current.muted = false; setVideoMuted(false); videoRef.current.play().catch(() => {}) } catch (e) {}
-        }
-      } catch (e) {}
-      // remove listener after first interaction
-      document.removeEventListener('click', onFirstInteraction)
+    const enableAudio = () => enableAvatarAudio()
+    document.addEventListener('click', enableAudio)
+    document.addEventListener('keydown', enableAudio)
+    return () => {
+      document.removeEventListener('click', enableAudio)
+      document.removeEventListener('keydown', enableAudio)
     }
-
-    document.addEventListener('click', onFirstInteraction)
-    return () => document.removeEventListener('click', onFirstInteraction)
   }, [])
 
   useEffect(() => {
@@ -216,6 +220,7 @@ function ChatPage({ onReset, onLogout }) {
 
   const handleSendMessage = async (text, withAudio) => {
     if (sendingRef.current) return
+    if (withAudio) enableAvatarAudio()
     sendingRef.current = true
     setSending(true)
     setMessages(prev => [...prev, makeMessage('user', text)])
@@ -367,13 +372,7 @@ function ChatPage({ onReset, onLogout }) {
                 aria-label="病患即時影像" />
             </div>
               {responseWithAudio && videoMuted && (
-                <button className="avatar-sound-button" onClick={() => {
-                  setVideoMuted(false)
-                  if (videoRef.current) {
-                    videoRef.current.muted = false
-                    videoRef.current.play().catch(() => {})
-                  }
-                }}><Volume2 size={16} />點擊開啟聲音</button>
+                <button className="avatar-sound-button" onClick={enableAvatarAudio}><Volume2 size={16} />點擊開啟聲音</button>
               )}
             {responseWithAudio && <p role="status" className="stream-status">
               {streamError || (streamPlaying ? '即時影像播放中' : streamState === 'connected' ? '即時影像已連線' : ['fail', 'closed', 'disconnected'].includes(streamState) ? '即時影像已斷線' : '正在連接即時影像…')}
