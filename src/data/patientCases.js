@@ -1,4 +1,4 @@
-const AVATAR_BASE = 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar'
+const AVATAR_BASE = '/avatars'
 
 // Keep public case names separate from the model IDs required by the backend.
 export const PATIENT_CASES = [
