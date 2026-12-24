@@ -7,22 +7,22 @@ function Sidebar({ isVisible, onSelectCharacter }) {
   // Define characters for each specialty
   const charactersBySpecialty = {
     ppd: [
-      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
+      { src: '/avatars/pharmacist.png', alt: '藥師', role: 'pharmacist', gender: 'male' },
       { src: 'https://img.freepik.com/premium-photo/portrait-smiling-young-asian-doctor-hospital-hallway_917313-8837.jpg', alt: '精神科醫師', role: 'psychiatrist', gender: 'male' },
-      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/Generated+Image+January+02%2C+2026+-+10_49AM.png', alt: '諮商心理師', role: 'counselor', gender: 'female' },
-      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/Generated+Image+January+02%2C+2026+-+10_31AM.png', alt: '社工師', role: 'social_worker', gender: 'female' }
+      { src: '/avatars/counselor.png', alt: '諮商心理師', role: 'counselor', gender: 'female' },
+      { src: '/avatars/social_worker.png', alt: '社工師', role: 'social_worker', gender: 'female' }
     ],
     gdm: [
-      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
-      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
+      { src: '/avatars/pharmacist.png', alt: '藥師', role: 'pharmacist', gender: 'male' },
+      { src: '/avatars/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
     ],
     gdm2: [
-      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
-      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
+      { src: '/avatars/pharmacist.png', alt: '藥師', role: 'pharmacist', gender: 'male' },
+      { src: '/avatars/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
     ],
     ckd: [
-      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/man-working-as-pharmacist.jpg', alt: '藥師', role: 'pharmacist', gender: 'male' },
-      { src: 'https://ai-runpod-audio-1.s3.ap-southeast-2.amazonaws.com/avatar/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
+      { src: '/avatars/pharmacist.png', alt: '藥師', role: 'pharmacist', gender: 'male' },
+      { src: '/avatars/dietitian.png', alt: '營養師', role: 'dietitian', gender: 'female' }
     ]
   }
   
